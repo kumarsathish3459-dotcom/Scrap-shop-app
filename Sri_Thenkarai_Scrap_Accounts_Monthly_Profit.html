@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b32">
+<title>Sri Thenkarai Scrap Accounts</title>
+<style>
+:root{--green:#123b32;--green2:#1d6b53;--bg:#f3f6f4;--card:#fff;--muted:#65736d;--line:#dce5df;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,-apple-system,Segoe UI,sans-serif;color:#17231e}
+header{background:var(--green);color:white;padding:18px 16px 14px;position:sticky;top:0;z-index:2}
+header h1{font-size:19px;margin:0 0 4px}header small{opacity:.8}
+main{max-width:900px;margin:auto;padding:14px}
+nav{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}
+nav button,.btn{border:0;border-radius:10px;padding:10px 13px;background:var(--green2);color:white;font-weight:650;white-space:nowrap}
+nav button{background:#e1ebe5;color:var(--green)}nav button.active{background:var(--green);color:white}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #163b2b0a}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:#f0f5f1;border-radius:12px;padding:12px}.stat small{display:block;color:var(--muted)}.stat b{font-size:21px}
+label{display:block;font-size:13px;color:#43534b;margin:10px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #cbd8d0;border-radius:9px;font:inherit;background:white}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button{cursor:pointer}.primary{width:100%;margin-top:13px;padding:13px}
+.secondary{background:#e8efea;color:var(--green);border:1px solid var(--line)}
+.danger{background:#fff0ef;color:var(--red);border:1px solid #f2c5c1}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+.tablewrap{overflow:auto}.muted{color:var(--muted)}.hidden{display:none!important}.pill{font-size:11px;border-radius:99px;padding:3px 8px;background:#e6f2eb;color:#1d6b53}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{padding:10px 12px}
+#login{max-width:430px;margin:8vh auto}.note{font-size:12px;color:var(--muted);line-height:1.5}
+h2{font-size:18px;margin:4px 0 10px}.empty{padding:18px;text-align:center;color:var(--muted)}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></head>
+<body>
+<div id="login" class="card">
+ <h1 style="color:#123b32;margin-top:0">♻️ Scrap Accounts</h1>
+ <p class="muted">Sri Thenkarai Palaiya Irumpu Kadai</p>
+ <div id="setupFields">
+  <h2>Create Admin Login</h2>
+  <label>Store Name</label><input id="setupStore" value="Sri Thenkarai Palaiya Irumpu Kadai">
+  <label>Admin User ID</label><input id="setupUser" placeholder="Create a user ID" autocomplete="username">
+  <label>Password</label><input id="setupPass" type="password" placeholder="Create a password" autocomplete="new-password">
+  <button class="btn primary" onclick="createAccount()">Create Account</button>
+  <p class="note">Your password is stored on this device in this prototype. Do not reuse an important password.</p>
+ </div>
+ <div id="loginFields" class="hidden">
+  <h2>Login</h2><label>User ID</label><input id="loginUser" autocomplete="username">
+  <label>Password</label><input id="loginPass" type="password" autocomplete="current-password">
+  <button class="btn primary" onclick="login()">Login</button>
+  <p id="loginError" style="color:#b42318"></p>
+ </div>
+</div>
+<div id="app" class="hidden">
+<header><h1 id="storeTitle">Sri Thenkarai Palaiya Irumpu Kadai</h1><small>Business Accounts · <span id="todayLabel"></span></small></header>
+<main>
+<nav id="tabs">
+ <button class="active" data-page="dashboard">Dashboard</button><button data-page="purchase">Purchase</button><button data-page="sales">Sales</button><button data-page="stock">Stock</button><button data-page="reports">Daily Report</button><button data-page="backup">Backup</button>
+</nav>
+<section id="dashboard" class="page">
+ <div class="card" style="border:1px solid #b8d9c5;background:#f0f8f2">
+  <h2>Monthly Profit – Separate Month-wise</h2>
+  <p class="note">ஒவ்வொரு மாதத்திற்கும் Sales, Purchase, Gross Profit மற்றும் அந்த மாத Sales விவரங்கள் தனித்தனியாக காட்டப்படும்.</p>
+ </div>
+ <div id="monthlyBreakdown"></div>
+ <div class="card"><h2>Quick Entry</h2><div class="actions"><button class="btn" onclick="showPage('purchase')">＋ Purchase</button><button class="btn" onclick="showPage('sales')">＋ Sale</button><button class="btn secondary" onclick="showPage('stock')">View Stock</button></div><p class="note">*Cash movement = sales received minus purchase paid and expenses recorded today. This is not the same as total cash in hand unless opening cash is entered and all cash movements are recorded.</p></div>
+ <div class="card"><h2>Recent Transactions</h2><div id="recent"></div></div>
+</section>
+<section id="purchase" class="page hidden">
+ <div class="card"><h2>Record Purchase</h2>
+ <label>Date</label><input type="date" id="pDate">
+ <label>Material</label><select id="pMaterial">
+ <option value="">Select material</option>
+ <option>Iron</option><option>Tin Sheet</option><option>Plastic</option><option>PET</option><option>PVC</option><option>Drip Irrigation</option><option>Aluminium</option><option>Aluminium Parts</option><option>Battery</option><option>Copper</option><option>Brass</option><option>Silver</option><option>Cardboard</option><option>Note</option><option>Book</option><option>Coconut Shell</option><option>Tyre</option><option>Tube</option>
+ </select>
+ <div class="row"><div><label>Quantity (KG)</label><input type="number" id="pQty" min="0.001" step="0.001" oninput="calcPurchase()"></div><div><label>Purchase Rate (₹ / KG)</label><input type="number" id="pRate" min="0" step="0.01" oninput="calcPurchase()"></div></div>
+ <label>Total Amount (₹)</label><input id="pAmount" readonly>
+ <label>Supplier / Notes (optional)</label><input id="pParty" placeholder="Supplier name">
+ <button class="btn primary" onclick="addPurchase()">Save Purchase</button>
+ </div><div class="card"><h2>Purchase History</h2><div id="purchaseHistory"></div></div>
+</section>
+<section id="sales" class="page hidden">
+ <div class="card"><h2>Record Sale</h2>
+ <label>Date</label><input type="date" id="sDate">
+ <label>Material</label><select id="sMaterial" onchange="updateSaleMaterial()"></select>
+ <div class="row"><div><label>Available Quantity (KG)</label><input id="sAvailable" readonly></div><div><label>Sale Quantity (KG)</label><input type="number" id="sQty" min="0.001" step="0.001" oninput="calcSale()"></div></div>
+ <div class="row"><div><label>Sales Rate (₹ / KG)</label><input type="number" id="sRate" min="0" step="0.01" oninput="calcSale()"></div><div><label>Sales Amount (₹)</label><input id="sAmount" readonly></div></div>
+ <label>Customer / Notes (optional)</label><input id="sParty" placeholder="Customer name">
+ <button class="btn primary" onclick="addSale()">Save Sale</button>
+ <p class="note">Material-ஐ மட்டும் தேர்வு செய்யுங்கள். Purchase stock-ல் இருந்து தானாகக் கழித்து, வாங்கிய செலவின் அடிப்படையில் Profit கணக்கிடப்படும்.</p>
+ </div><div class="card"><h2>Sales History</h2><div id="salesHistory"></div></div>
+</section>
+<section id="stock" class="page hidden">
+ <div class="card"><h2>Current Stock by Material</h2><div id="stockSummary"></div></div>
+ <div class="card"><h2>Purchase Batch Stock</h2><div id="batchStock"></div></div>
+</section>
+<section id="reports" class="page hidden">
+ <div class="card"><h2>Daily Report</h2><label>Select Date</label><input type="date" id="reportDate" onchange="renderReport()"><div id="reportContent"></div></div>
+</section>
+<section id="backup" class="page hidden">
+ <div class="card"><h2>Data Backup & Recovery</h2><p>Export a backup file regularly and keep it in Google Drive or another safe location. On a new phone, install/open this app and import the backup file.</p>
+ <div class="actions"><button class="btn" onclick="exportBackup()">Download Backup</button><label class="btn secondary" style="display:inline-block;margin:0">Restore Backup<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(event)"></label></div>
+ <p class="note">Important: this version stores data on this device. Automatic cloud sync is not connected yet. Exported backup files contain business records; keep them private.</p>
+ <hr style="border:0;border-top:1px solid #dce5df;margin:16px 0">
+ <h2>Store Settings</h2><label>Store Name</label><input id="storeEdit"><button class="btn secondary primary" onclick="saveStore()">Save Store Name</button>
+ <button class="danger primary" onclick="logout()">Log Out</button>
+ </div>
+</section>
+</main></div>
+<script>
+const KEY='st_scrap_accounts_v1';
+let db=null;
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+const money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db))}
+function createAccount(){
+ const store=$('setupStore').value.trim(),user=$('setupUser').value.trim(),pass=$('setupPass').value;
+ if(!store||!user||pass.length<6){alert('Enter store name, user ID and a password of at least 6 characters.');return}
+ db={store,user,pass,transactions:[]};persist();enterApp();
+}
+function login(){const u=$('loginUser').value,p=$('loginPass').value;if(db&&u===db.user&&p===db.pass)enterApp();else $('loginError').textContent='Incorrect User ID or Password.'}
+function enterApp(){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('storeTitle').textContent=db.store;$('storeEdit').value=db.store;initDates();renderAll()}
+function logout(){$('app').classList.add('hidden');$('login').classList.remove('hidden');$('setupFields').classList.add('hidden');$('loginFields').classList.remove('hidden')}
+function initDates(){['pDate','sDate','reportDate'].forEach(x=>$(x).value=today());$('profitMonth').value=today().slice(0,7);$('todayLabel').textContent=new Date().toLocaleDateString()}
+function showPage(page){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(page).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));renderAll()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function calcPurchase(){$('pAmount').value=((+$('pQty').value||0)*(+$('pRate').value||0)).toFixed(2)}
+function calcSale(){$('sAmount').value=((+$('sQty').value||0)*(+$('sRate').value||0)).toFixed(2)}
+function addPurchase(){
+ let material=$('pMaterial').value.trim(),qty=+$('pQty').value,rate=+$('pRate').value;
+ if(!material||qty<=0||rate<0||!$('pDate').value){alert('Enter valid date, material, quantity and rate.');return}
+ db.transactions.push({id:crypto.randomUUID(),type:'purchase',date:$('pDate').value,material,qty,rate,amount:qty*rate,party:$('pParty').value.trim()});persist();
+ ['pMaterial','pQty','pRate','pAmount','pParty'].forEach(x=>$(x).value='');renderAll();alert('Purchase saved.');
+}
+function batches(){return db.transactions.filter(t=>t.type==='purchase').map(p=>{let sold=db.transactions.filter(t=>t.type==='sale').reduce((total,t)=>{if(t.batchId===p.id) return total+(Number(t.qty)||0);return total+(Array.isArray(t.allocations)?t.allocations.filter(a=>a.batchId===p.id).reduce((n,a)=>n+(Number(a.qty)||0),0):0)},0);return {...p,sold,balance:p.qty-sold}})}
+function updateSaleMaterial(){let material=$('sMaterial').value;let available=batches().filter(b=>b.material===material).reduce((n,b)=>n+Math.max(0,b.balance),0);$('sAvailable').value=available.toFixed(3);calcSale()}
+function addSale(){
+ let material=$('sMaterial').value,qty=+$('sQty').value,rate=+$('sRate').value,available=batches().filter(b=>b.material===material).reduce((n,b)=>n+Math.max(0,b.balance),0);
+ if(!material||!$('sDate').value||qty<=0||qty>available+0.000001||rate<0){alert('Select a material and enter a valid quantity not exceeding available stock.');return}
+ let remaining=qty,allocations=[];
+ const stock=batches().filter(b=>b.material===material&&b.balance>0.000001).sort((a,b)=>a.date.localeCompare(b.date)||String(a.id).localeCompare(String(b.id)));
+ for(const batch of stock){if(remaining<=0.000001)break;const take=Math.min(remaining,batch.balance);allocations.push({batchId:batch.id,qty:take,costRate:Number(batch.rate)||0});remaining-=take;}
+ const cost=allocations.reduce((n,a)=>n+a.qty*a.costRate,0),costRate=qty?cost/qty:0,amount=qty*rate;
+ db.transactions.push({id:crypto.randomUUID(),type:'sale',date:$('sDate').value,material,qty,rate,amount,costRate,profit:amount-cost,allocations,party:$('sParty').value.trim()});persist();
+ ['sQty','sRate','sAmount','sParty'].forEach(x=>$(x).value='');renderAll();alert('Sale saved.');
+}
+function sum(arr,key){return arr.reduce((s,x)=>s+(+x[key]||0),0)}
+function table(rows,cols){if(!rows.length)return '<div class="empty">No records found.</div>';return '<div class="tablewrap"><table><thead><tr>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+cols.map(c=>'<td>'+c[1](r)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function renderAll(){
+ if(!db)return;
+ let ts=db.transactions;
+ renderMonthlySummary();
+ $('recent').innerHTML=table([...ts].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8),[['Date',r=>r.date],['Type',r=>r.type],['Material',r=>r.material],['KG',r=>r.qty],['Amount',r=>money(r.amount)]]);
+ $('purchaseHistory').innerHTML=table(ts.filter(t=>t.type==='purchase').sort((a,b)=>b.date.localeCompare(a.date)),[['Date',r=>r.date],['Material',r=>r.material],['KG',r=>r.qty],['Rate',r=>money(r.rate)],['Amount',r=>money(r.amount)],['Supplier',r=>r.party||'—']]);
+ $('salesHistory').innerHTML=table(ts.filter(t=>t.type==='sale').sort((a,b)=>b.date.localeCompare(a.date)),[['Date',r=>r.date],['Material',r=>r.material],['KG',r=>r.qty],['Rate',r=>money(r.rate)],['Amount',r=>money(r.amount)],['Gross Profit',r=>money(r.profit)]]);
+ let bs=batches(),names=['Iron','Tin Sheet','Plastic','PET','PVC','Drip Irrigation','Aluminium','Aluminium Parts','Battery','Copper','Brass','Silver','Cardboard','Note','Book','Coconut Shell','Tyre','Tube',...new Set(bs.map(b=>b.material))];
+ names=[...new Set(names)];
+ $('stockSummary').innerHTML=table(names.map(n=>({material:n,qty:sum(bs.filter(b=>b.material===n),'balance')})),[['Material',r=>r.material],['Available KG',r=>r.qty.toFixed(3)]]);
+ $('batchStock').innerHTML=table(bs.filter(b=>b.balance>0.000001),[['Date',r=>r.date],['Material',r=>r.material],['Purchased KG',r=>r.qty],['Purchase Rate',r=>money(r.rate)],['Sold KG',r=>r.sold.toFixed(3)],['Balance KG',r=>r.balance.toFixed(3)]]);
+ let saleMaterials=[...new Set(bs.filter(b=>b.balance>0.000001).map(b=>b.material))];$('sMaterial').innerHTML='<option value="">Select material</option>'+saleMaterials.map(m=>`<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');updateSaleMaterial();renderReport();
+}
+
+function renderMonthlySummary(){
+ if(!db)return;
+ const monthKeys=[...new Set(db.transactions.map(t=>String(t.date||'').slice(0,7)).filter(x=>/^\\d{4}-\\d{2}$/.test(x)))];
+ const current=today().slice(0,7);
+ if(!monthKeys.includes(current))monthKeys.push(current);
+ monthKeys.sort((a,b)=>b.localeCompare(a));
+ const host=$('monthlyBreakdown');
+ host.innerHTML=monthKeys.map(month=>{
+  const rows=db.transactions.filter(t=>String(t.date||'').slice(0,7)===month);
+  const sales=rows.filter(t=>t.type==='sale').sort((a,b)=>b.date.localeCompare(a.date));
+  const purchases=rows.filter(t=>t.type==='purchase');
+  const grossProfit=sales.reduce((total,t)=>total+(Number.isFinite(Number(t.profit))?Number(t.profit):((Number(t.amount)||0)-(Number(t.qty)||0)*(Number(t.costRate)||0))),0);
+  const monthDate=new Date(month+'-01T12:00:00');
+  const label=monthDate.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+  const salesTable=table(sales,[['Date',r=>r.date],['Material',r=>r.material],['KG',r=>Number(r.qty||0).toFixed(3)],['Sales Rate',r=>money(r.rate)],['Sales Amount',r=>money(r.amount)],['Gross Profit',r=>money(Number.isFinite(Number(r.profit))?r.profit:((Number(r.amount)||0)-(Number(r.qty)||0)*(Number(r.costRate)||0)))] ]);
+  return `<div class="card"><h2>${label}</h2><div class="grid"><div class="stat"><small>Monthly Sales</small><b>${money(sum(sales,'amount'))}</b></div><div class="stat"><small>Monthly Purchases</small><b>${money(sum(purchases,'amount'))}</b></div><div class="stat"><small>Sales Count</small><b>${sales.length}</b></div><div class="stat"><small>Purchase Count</small><b>${purchases.length}</b></div></div><div style="margin-top:14px;padding:13px;background:#e7f4eb;border-radius:12px"><small style="color:#456b56;font-weight:700">${label.toUpperCase()} GROSS PROFIT</small><div style="font-size:27px;font-weight:800;color:#176b43">${money(grossProfit)}</div></div><details style="margin-top:14px"><summary style="font-weight:700;cursor:pointer;padding:8px 0">${label} – Sales Details (${sales.length})</summary>${salesTable}</details></div>`;
+ }).join('')||'<div class="card empty">No monthly records found.</div>';
+}
+function renderReport(){
+ if(!db)return;let d=$('reportDate').value||today(),arr=db.transactions.filter(t=>t.date===d),p=arr.filter(t=>t.type==='purchase'),s=arr.filter(t=>t.type==='sale'),profit=sum(s,'profit');
+ $('reportContent').innerHTML=`<div class="grid" style="margin-top:12px"><div class="stat"><small>Purchase KG</small><b>${sum(p,'qty').toFixed(3)}</b></div><div class="stat"><small>Purchase Total</small><b>${money(sum(p,'amount'))}</b></div><div class="stat"><small>Sales KG</small><b>${sum(s,'qty').toFixed(3)}</b></div><div class="stat"><small>Sales Total</small><b>${money(sum(s,'amount'))}</b></div><div class="stat"><small>Gross Profit on Sales</small><b>${money(profit)}</b></div><div class="stat"><small>Cash Movement*</small><b>${money(sum(s,'amount')-sum(p,'amount'))}</b></div></div><h2 style="margin-top:18px">Transactions</h2>`+
+ table(arr,[['Type',r=>r.type],['Material',r=>r.material],['KG',r=>r.qty],['Rate',r=>money(r.rate)],['Amount',r=>money(r.amount)]])+
+ '<p class="note">Gross profit uses the purchase cost of stock sold (oldest stock first). It excludes overhead expenses. Cash movement excludes opening cash, expenses, credit and other adjustments.</p>';
+}
+function saveStore(){let v=$('storeEdit').value.trim();if(v){db.store=v;persist();$('storeTitle').textContent=v;alert('Store name updated.')}}
+function exportBackup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='scrap-accounts-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url)}
+function importBackup(ev){let f=ev.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{try{let x=JSON.parse(reader.result);if(!x.store||!x.user||!Array.isArray(x.transactions))throw Error();if(!confirm('Restore this backup? Current data on this device will be replaced.'))return;db=x;persist();enterApp();alert('Backup restored.')}catch(e){alert('Invalid backup file.')}};reader.readAsText(f)}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+(function(){db=load();if(db){$('setupFields').classList.add('hidden');$('loginFields').classList.remove('hidden')}})();
+</script>
+</body></html>
